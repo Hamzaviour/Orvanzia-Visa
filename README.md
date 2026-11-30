@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center">
+  <a href="https://orvanziavisa.co.uk/"><img src="src/app/opengraph-image.jpg" width="640" alt="Orvanzia Visa logo" /></a>
+</p>
 
-## Getting Started
+<h1 align="center">Orvanzia Visa</h1>
 
-First, run the development server:
+<p align="center">
+  <b>Trusted visa assistance for travellers in the UK.</b><br />
+  The website for a UK visa consultancy: Schengen, USA, Canada, UAE and 196 destinations worldwide.
+</p>
+
+<p align="center">
+  <a href="https://orvanziavisa.co.uk/"><b>🌐 Live site: orvanziavisa.co.uk</b></a>
+</p>
+
+Orvanzia Visa helps UK travellers with eligibility checks, document guidance and application support. The site:
+
+- has a **page for every destination** (196 countries), with a destination search and a flag marquee,
+- covers **six visa services**: tourist, business, student, work, family and transit,
+- takes **enquiries and consultation bookings** through a server-side form with a honeypot, plus WhatsApp and a floating contact button,
+- includes **visa guidance, a FAQ, an About page** and the privacy, refund and terms pages,
+- is built for **SEO**: metadata, Open Graph images, JSON-LD, a sitemap, robots rules and a full favicon and PWA icon set.
+
+## Pages
+
+| Route | |
+|---|---|
+| `/` | Home: hero slider, destinations, services, process, FAQ |
+| `/destinations` | All 196 destinations, with search |
+| `/destinations/[code]` | One destination, e.g. `/destinations/fr` |
+| `/services`, `/services/[slug]` | Visa services (`tourist-visa`, `business-visa`, `student-visa`, `work-visa`, `family-visa`, `transit-visa`) |
+| `/apply` | Application and consultation form |
+| `/visa-guidance`, `/faq`, `/about`, `/contact` | Information pages |
+| `/privacy-policy`, `/refund-policy`, `/terms` | Legal pages |
+| `/api/enquiry` | Form handler: validates and emails each enquiry |
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL (`https://orvanziavisa.co.uk`); falls back to the Vercel production URL |
+| `ENQUIRY_TO` | Inbox that receives enquiries (server-side only, never sent to the browser) |
+| `RESEND_API_KEY`, `ENQUIRY_FROM` | Optional: send enquiries with Resend from a verified domain; without them the FormSubmit relay is used |
+| `NEXT_PUBLIC_GOOGLE_VERIFICATION`, `NEXT_PUBLIC_BING_VERIFICATION` | Search Console and Bing Webmaster verification |
 
-## Learn More
+## Stack
 
-To learn more about Next.js, take a look at the following resources:
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · motion · Lenis smooth scroll · Lucide icons · Resend
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `src/app/` — pages, the enquiry API route, sitemap, robots and social images
+- `src/components/` — Header, Hero, HeroSlider, DestinationSearch, FlagMarquee, CountryCard, Process, Faq, Forms, Footer, FloatingContact
+- `src/data/countries.json` — the 196 destinations
+- `src/lib/site.ts` — business details, contact links and navigation
+- `scripts/` — country data build, image fetch and check, favicon generation
+- `brand/` — logo files
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Deployed on Vercel. Set the environment variables above in the Vercel project, then push to `main`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+<sub>Orvanzia Visa is an independent private consultancy and is not a government body, embassy, consulate or official visa application centre.</sub>
