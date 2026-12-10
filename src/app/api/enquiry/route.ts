@@ -6,7 +6,43 @@ const FIELDS = ["name", "email", "phone", "destination", "visa", "date", "timeto
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
+// Best-effort per-IP limit (per server instance): 5 submissions per 10 minutes.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const hits = new Map<string, number[]>();
+
+function rateLimited(ip: string) {
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) for (const [k, v] of hits) if (now - v[v.length - 1] > WINDOW_MS) hits.delete(k);
+  return recent.length > MAX_PER_WINDOW;
+}
+
+// Only accept submissions sent by this site's own pages.
+function sameSite(req: Request) {
+  const origin = req.headers.get("origin");
+  if (!origin) return false;
+  try {
+    const host = new URL(origin).host;
+    const allowed = new Set([new URL(site.url).host, req.headers.get("host"), req.headers.get("x-forwarded-host")]);
+    return allowed.has(host);
+  } catch {
+    return false;
+  }
+}
+
 export async function POST(req: Request) {
+  if (!sameSite(req)) return NextResponse.json({ ok: false, error: "Forbidden" }, { status: 403 });
+
+  const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
+  if (rateLimited(ip))
+    return NextResponse.json(
+      { ok: false, error: `Too many submissions. Please try again later or WhatsApp us on ${site.phone}.` },
+      { status: 429 },
+    );
+
   let body: Record<string, unknown>;
   try {
     body = await req.json();

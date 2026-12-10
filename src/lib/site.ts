@@ -1,7 +1,7 @@
 export const site = {
   name: "Orvanzia Visa",
   tagline: "Trusted Visa Assistance for Travellers in the UK",
-  // Set NEXT_PUBLIC_SITE_URL once the custom domain is connected; until then the Vercel production URL is used.
+  // Production uses NEXT_PUBLIC_SITE_URL (https://orvanziavisa.co.uk, set on Vercel); fallbacks are for previews/local dev.
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://orvanzia-visa.vercel.app"),
@@ -48,7 +48,6 @@ export const nav = [
       { label: "Transit Visa", href: "/services/transit-visa" },
     ],
   },
-  { label: "Destinations", href: "/destinations" },
   {
     label: "Resources",
     href: "/faq",

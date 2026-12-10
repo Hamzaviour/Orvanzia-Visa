@@ -8,7 +8,7 @@ import { SectionHeading, Stagger, StaggerItem } from "@/components/motion";
 import { services } from "@/lib/services";
 
 export const metadata: Metadata = {
-  title: "Visa Services – Tourist, Business, Family, Student, Work & Transit",
+  title: "Visa Services – Tourist, Business, Student & Work",
   description: "Comprehensive visa assistance for UK travellers: tourist, business, family & friends, student, work and transit visas.",
   alternates: { canonical: "/services" },
 };

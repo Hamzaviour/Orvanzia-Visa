@@ -5,7 +5,7 @@ const UA = { "User-Agent": "OrvanziaVisaSiteBuilder/1.0 (static site build)" };
 const bad = /flag|map|locator|coat|emblem|seal|\.svg|orthographic|location|logo|montage_?map/i;
 async function summary(title) {
   const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, "_"))}`, { headers: UA });
-  if (r.status === 429) { await new Promise(r=>setTimeout(r,3000)); return summary(title); } if (r.status === 429) { await new Promise(r=,3000)); return summary(title); } if (!r.ok) return null;
+  if (r.status === 429) { await new Promise(r=>setTimeout(r,3000)); return summary(title); } if (!r.ok) return null;
   const j = await r.json();
   if (j.type === "disambiguation") return null;
   const t = j.thumbnail?.source;

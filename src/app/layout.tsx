@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | Orvanzia Visa",
   },
   description:
-    "Orvanzia Visa provides professional visa assistance for travellers in the UK: Schengen, USA, Canada and 196 destinations worldwide. Eligibility checks, document guidance and application support.",
+    "Professional visa assistance for UK travellers: Schengen, USA, Canada and 196 destinations. Eligibility checks, document guidance and application support.",
   applicationName: site.name,
   keywords: [
     "visa assistance UK",

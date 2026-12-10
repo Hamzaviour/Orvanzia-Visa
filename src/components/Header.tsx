@@ -87,14 +87,14 @@ export default function Header() {
                 <Link
                   href={item.href}
                   className={`relative flex items-center gap-1 px-3 py-2 text-[14px] font-medium transition-colors ${
-                    isActive(item.href) && (item.href !== "/destinations" || item.label === "Destinations")
+                    isActive(item.href)
                       ? "text-navy-700"
                       : "text-ink/80 hover:text-navy-700"
                   }`}
                 >
                   {item.label}
                   {item.children && <ChevronDown size={14} className="transition-transform duration-300 group-hover:rotate-180" />}
-                  {isActive(item.href) && (item.href !== "/destinations" || item.label === "Destinations") && (
+                  {isActive(item.href) && (
                     <motion.span layoutId="nav-underline" className="absolute inset-x-3 -bottom-0.5 h-[3px] rounded-full bg-gold-500" />
                   )}
                 </Link>

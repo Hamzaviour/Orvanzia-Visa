@@ -71,7 +71,7 @@ export default function DestinationSearch({ variant = "hero" }: { variant?: "her
             />
           </div>
         </div>
-        <button type="submit" className="btn-primary !rounded-xl !px-5">
+        <button type="submit" aria-label="Check visa" className="btn-primary !rounded-xl !px-5">
           <Search size={18} /> <span className="hidden sm:inline">Check visa</span>
         </button>
       </form>

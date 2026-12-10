@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowDownUp, Search, SlidersHorizontal, X } from "lucide-react";
@@ -18,16 +18,22 @@ const PAGE = 24;
 export default function Explore() {
   const params = useSearchParams();
   const [q, setQ] = useState(params.get("q") || "");
-  const [tab, setTab] = useState(params.get("type") || "popular");
+  const [tab, setTab] = useState(params.get("q") ? "all" : params.get("type") || "popular");
   const [region, setRegion] = useState("All");
   const [sort, setSort] = useState<"name" | "fast" | "price">("name");
-  const [limit, setLimit] = useState(PAGE);
 
-  useEffect(() => {
+  // A new ?q= in the URL (e.g. from the header search) switches to the "All" tab.
+  const [prevParams, setPrevParams] = useState(params);
+  if (params !== prevParams) {
+    setPrevParams(params);
     if (params.get("q")) setTab("all");
-  }, [params]);
+  }
 
-  useEffect(() => setLimit(PAGE), [q, tab, region, sort]);
+  // "Show more" count resets whenever the filters change.
+  const filterKey = `${q}|${tab}|${region}|${sort}`;
+  const [pager, setPager] = useState({ key: filterKey, limit: PAGE });
+  const limit = pager.key === filterKey ? pager.limit : PAGE;
+  const showMore = () => setPager({ key: filterKey, limit: limit + PAGE });
 
   const list = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -143,7 +149,7 @@ export default function Explore() {
 
       {limit < list.length && (
         <div className="mt-10 text-center">
-          <button onClick={() => setLimit((l) => l + PAGE)} className="btn-outline">
+          <button onClick={showMore} className="btn-outline">
             Show more destinations
           </button>
         </div>
